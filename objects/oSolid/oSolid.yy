@@ -6,8 +6,8 @@
   "name":"oSolid",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"real",
+    "path":"folders/Objects/real.yy",
   },
   "parentObjectId":null,
   "persistent":false,

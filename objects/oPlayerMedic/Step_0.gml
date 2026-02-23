@@ -1,62 +1,28 @@
-right = keyboard_check(ord("D"));
-left = keyboard_check(ord("A"));
-up = keyboard_check_pressed(ord("W"));
-
-move = (right - left)  * vel;
-onFloor = place_meeting(x, y + 1, oSolid);
-
-if (onFloor) {
-	if (up) {
-		vsp = 0;
-		vsp -= vel*2;
-	}
-}  else {
-	vsp += grv;	
+var _gun = instance_place(x, y, oGun);
+if (_gun && equip) {
+	_gun.this.took = true;	
 }
 
-hsp = clamp(hsp, -maxHsp, maxHsp);
-vsp = clamp(vsp, -maxVsp, maxVsp);
+equip = keyboard_check_pressed(ord("E"));
+
+script_execute(scripts_player);
 
 switch (state) {
-	
 	case States.IDLE:
-		
-		hsp = 0;
-		vsp = 0;
-		
-		if (right || left) {
-			state = States.RUN;	
-		} else if (up && onFloor) {
-			vsp = 0;
-			vsp -= vel * 2;
-			state = States.JUMP;	
-		}
 	
+		changeSprite(sPlayerMedicIdle);
+		
 	break;
 	
 	case States.RUN:
 	
-		hsp = approach(hsp, move, acel);
+		changeSprite(sPlayerMedicRun);
 		
-		if  (hsp = 0) {
-			if  (onFloor) state = States.IDLE;
-		} else if (up && onFloor) {
-			vsp = 0;
-			vsp -= vel * 2;
-			state = States.JUMP;	
-		}
-	
 	break;
 	
 	case States.JUMP:
-		
-		hsp = approach(hsp, move, acel);
-		
-		if (onFloor) {
-			if (right || left) state = States.RUN;
-			else state = States.IDLE;
-		}
 	
+		changeSprite(sPlayerMedicJump);
+		
 	break;
-	
-}
+}	

@@ -2,19 +2,20 @@
   "$GMObject":"",
   "%Name":"oPlayerMedic",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":2,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oPlayerMedic",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"real",
+    "path":"folders/Objects/real.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oEntityPlayer",
+    "path":"objects/oEntityPlayer/oEntityPlayer.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -33,9 +34,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPlayerMedic",
-    "path":"sprites/sPlayerMedic/sPlayerMedic.yy",
+    "name":"sPlayerMedicIdle",
+    "path":"sprites/sPlayerMedicIdle/sPlayerMedicIdle.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"sPlayerMedicHB",
+    "path":"sprites/sPlayerMedicHB/sPlayerMedicHB.yy",
+  },
   "visible":true,
 }
